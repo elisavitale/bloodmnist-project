@@ -1,6 +1,6 @@
 # Blood cell classification with TensorFlow
 
-How much does the choice of architecture matter when the training images stay the same? In this project compare four classifiers on BloodMNIST, a dataset of microscopic blood cell images labeled with eight cell types. 
+How much does the choice of architecture matter when the training images stay the same? In this project I compare four classifiers on BloodMNIST, a dataset of microscopic blood cell images labeled with eight cell types. 
 
 [Open the experiment notebook](main.ipynb)
 
