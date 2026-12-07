@@ -1,12 +1,12 @@
 # Blood cell classification with TensorFlow
 
-How much does the choice of architecture matter when the training images stay the same? In this project compare four classifiers on BloodMNIST, a dataset of microscopic blood cell images labeled with eight cell types. 
+How much does the choice of architecture matter when the training images stay the same? In this project I compare four TensorFlow classifiers on BloodMNIST, a dataset of microscopic blood cell images labeled with eight cell types. 
 
 [Open the experiment notebook](main.ipynb)
 
 ## The experiment
 
-I use the 64 × 64 RGB version of BloodMNIST and its official split of 11,959 training images, 1,712 validation images, and 3,421 test images. I scale pixel values to the range [0, 1] and train each model from scratch with the Adam optimization algorithm, sparse categorical cross-entropy, a batch size of 32, and a budget of 50 epochs. The model comparison uses the validation split.
+I use the 64 × 64 RGB version of BloodMNIST and its official split of 11,959 training images, 1,712 validation images, and 3,421 test images. I scale pixel values to the range [0, 1] and train each model from scratch with the Adam optimization algorithm, sparse categorical cross-entropy, a batch size of 32, and a budget of 50 epochs. For each architecture, I save the weights from the epoch with the highest validation accuracy. After training, I load those weights and evaluate each of the four models once on the held-out test set.
 
 | Model | How it uses the image | Trainable parameters |
 | --- | --- | ---: |
@@ -17,11 +17,11 @@ I use the 64 × 64 RGB version of BloodMNIST and its official split of 11,959 tr
 
 ## Reading the results
 
-The last notebook cell builds a comparison table from the four training histories. For each model, it finds the epoch with the highest validation accuracy and reports training accuracy at that same epoch. It also records the lowest validation loss and the epoch at which it occurred.
+You can view the plots and comparison tables in the [experiment notebook](main.ipynb) on GitHub without running any code. The **Model comparison** section shows each model’s best validation accuracy, its training accuracy at that epoch, its parameter count, and its average training time per step. The **Held-out test evaluation** section reports test accuracy and loss for the four validation-selected checkpoints.
 
 ## Run the notebook
 
-From the repository directory, install the dependencies in a Python environment that supports TensorFlow, then launch JupyterLab:
+Clone or download the full repository so that `main.ipynb` and `utils.py` are in the same directory. From the repository directory, install the dependencies in a Python environment that supports TensorFlow, then launch JupyterLab:
 
 ```bash
 python -m pip install tensorflow medmnist numpy pandas matplotlib jupyterlab
